@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="ST_Recipes" Id="{06690e23-c134-4d16-b7bd-0f2c7c7d5ac2}">
+    <Declaration><![CDATA[TYPE ST_Recipes :
+STRUCT
+	Station1To5		: ST_Recipe_AssemblyData;
+	Station5To10	: ST_Recipe_AssemblyData;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

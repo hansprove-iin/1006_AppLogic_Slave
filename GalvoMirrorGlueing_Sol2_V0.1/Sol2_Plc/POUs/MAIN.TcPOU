@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="MAIN" Id="{8338edac-600a-4449-a059-9ff31a7a8805}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+	fbDataExchange				: FB_DataExchange;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[//fbDataExchange (sendCam1Data := MAIN_VISION.stAngleData);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

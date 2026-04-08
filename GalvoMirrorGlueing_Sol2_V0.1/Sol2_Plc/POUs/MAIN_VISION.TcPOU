@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="MAIN_VISION" Id="{fc9c3a2c-1a39-49e0-acb7-b95a0dea9f2f}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN_VISION
+VAR
+	ReceivedRecipeData	: ST_Recipes;
+	fbSts1Cam : FB_AngleImgSts;
+	fbSts2Cam : FB_AngleImgSts;
+	fbSts3Cam : FB_AngleImgSts;
+	fbSts4Cam : FB_AngleImgSts;
+	fbSts5Cam : FB_AngleImgSts;
+	fbSts6Cam : FB_AngleImgSts;
+	fbSts7Cam : FB_AngleImgSts; 
+	fbSts8Cam : FB_AngleImgSts; 
+	fbSts9Cam : FB_AngleImgSts;
+	fbSts10Cam	: FB_AngleImgSts;
+
+	stAngleData : ST_AngleData;
+	Cam1Trig : R_Trig;
+	Cam2Trig : R_Trig;
+	Cam3Trig : R_Trig;
+	Cam4Trig : R_Trig;
+	Cam5Trig : R_Trig;
+	Cam6Trig : R_Trig;
+	Cam7Trig : R_Trig;
+	Cam8Trig : R_Trig;
+	Cam9Trig : R_Trig;
+	Cam10Trig : R_Trig;
+	iCamTrigStep	: INT;
+	bHolt : BOOL;
+	bTrig : BOOL;
+	rLaserPointSetValue1		: REAL := 1298;
+	rLaserPointSetValue2		: REAL := 1298;
+	rLaserPointSetValue3		: REAL := 1310;
+	rLaserPointSetValue4		: REAL := 1300;
+	rLaserPointSetValue5		: REAL := 1296;
+	rLaserPointSetValue6		: REAL := 1298;
+	rLaserPointSetValue7		: REAL := 1288;
+	rLaserPointSetValue8		: REAL := 1297;
+	rLaserPointSetValue9		: REAL := 1287;
+	rLaserPointSetValue10		: REAL := 1297;
+	
+	rLaserMirrorOffset1			: REAL;
+	rLaserMirrorOffset2			: REAL;
+	rLaserMirrorOffset3			: REAL;
+	rLaserMirrorOffset4			: REAL;
+	rLaserMirrorOffset5			: REAL;
+	rLaserMirrorOffset6			: REAL;
+	rLaserMirrorOffset7			: REAL;
+	rLaserMirrorOffset8			: REAL;
+	rLaserMirrorOffset9			: REAL;
+	rLaserMirrorOffset10		: REAL;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[LaserOffsetCalc();
+fbSts1Cam(stAngleData := stAngleData.stLaserData1, stImagingSetValues := ReceivedRecipeData.Station1To5, rLaserPointSetValue := rLaserPointSetValue1, rLaserMirrorOffset := rLaserMirrorOffset1);
+fbSts2Cam(stAngleData := stAngleData.stLaserData2, stImagingSetValues := ReceivedRecipeData.Station1To5, rLaserPointSetValue := rLaserPointSetValue2, rLaserMirrorOffset := rLaserMirrorOffset2);
+fbSts3Cam(stAngleData := stAngleData.stLaserData3, stImagingSetValues := ReceivedRecipeData.Station1To5, rLaserPointSetValue := rLaserPointSetValue3, rLaserMirrorOffset := rLaserMirrorOffset3);
+fbSts4Cam(stAngleData := stAngleData.stLaserData4, stImagingSetValues := ReceivedRecipeData.Station1To5, rLaserPointSetValue := rLaserPointSetValue4, rLaserMirrorOffset := rLaserMirrorOffset4);
+fbSts5Cam(stAngleData := stAngleData.stLaserData5, stImagingSetValues := ReceivedRecipeData.Station1To5, rLaserPointSetValue := rLaserPointSetValue5, rLaserMirrorOffset := rLaserMirrorOffset5);
+fbSts6Cam(stAngleData := stAngleData.stLaserData6, stImagingSetValues := ReceivedRecipeData.Station5To10, rLaserPointSetValue := rLaserPointSetValue6, rLaserMirrorOffset := rLaserMirrorOffset6);
+fbSts7Cam(stAngleData := stAngleData.stLaserData7, stImagingSetValues := ReceivedRecipeData.Station5To10, rLaserPointSetValue := rLaserPointSetValue7, rLaserMirrorOffset := rLaserMirrorOffset7);
+fbSts8Cam(stAngleData := stAngleData.stLaserData8, stImagingSetValues := ReceivedRecipeData.Station5To10, rLaserPointSetValue := rLaserPointSetValue8, rLaserMirrorOffset := rLaserMirrorOffset8);
+fbSts9Cam(stAngleData := stAngleData.stLaserData9, stImagingSetValues := ReceivedRecipeData.Station5To10, rLaserPointSetValue := rLaserPointSetValue9, rLaserMirrorOffset := rLaserMirrorOffset9);
+fbSts10Cam(stAngleData := stAngleData.stLaserData10, stImagingSetValues := ReceivedRecipeData.Station5To10, rLaserPointSetValue := rLaserPointSetValue10, rLaserMirrorOffset := rLaserMirrorOffset10);
+
+
+CASE iCamTrigStep OF
+	0:	
+		iCamTrigStep := 1;
+	
+	1:Cam1Trig(CLK := ReceivedRecipeData.Station1To5.bTrigCam1);
+		IF NOT ReceivedRecipeData.Station1To5.bTrigCam1 THEN
+			stAngleData.stLaserData1.bImagingDone := FALSE;
+			iCamTrigStep := 2;
+		END_IF
+		IF Cam1Trig.Q OR bTrig THEN
+			fbSts1Cam.TrigImage();
+			bTrig := FALSE;
+		END_IF
+	2:Cam2Trig(CLK := ReceivedRecipeData.Station1To5.bTrigCam2);
+		IF NOT ReceivedRecipeData.Station1To5.bTrigCam2 THEN
+			stAngleData.stLaserData2.bImagingDone := FALSE;
+			iCamTrigStep := 3;
+		END_IF
+		IF Cam2Trig.Q THEN
+			fbSts2Cam.TrigImage();
+		END_IF
+	3:Cam3Trig(CLK := ReceivedRecipeData.Station1To5.bTrigCam3);
+		IF NOT ReceivedRecipeData.Station1To5.bTrigCam3 THEN
+			stAngleData.stLaserData3.bImagingDone := FALSE;
+			iCamTrigStep := 4;
+		END_IF
+		IF Cam3Trig.Q THEN
+			fbSts3Cam.TrigImage();
+		END_IF
+	4:Cam4Trig(CLK := ReceivedRecipeData.Station1To5.bTrigCam4);
+		IF NOT ReceivedRecipeData.Station1To5.bTrigCam4 THEN
+			stAngleData.stLaserData4.bImagingDone := FALSE;
+			iCamTrigStep := 5;
+		END_IF
+		IF Cam4Trig.Q THEN
+			fbSts4Cam.TrigImage();
+		END_IF
+	5:Cam5Trig(CLK := ReceivedRecipeData.Station1To5.bTrigCam5);
+		IF NOT ReceivedRecipeData.Station1To5.bTrigCam5 THEN
+			stAngleData.stLaserData5.bImagingDone := FALSE;
+			iCamTrigStep := 6;
+		END_IF
+		IF Cam5Trig.Q THEN
+			fbSts5Cam.TrigImage();
+		END_IF
+	6:Cam6Trig(CLK := ReceivedRecipeData.Station1To5.bTrigCam6);
+		IF NOT ReceivedRecipeData.Station1To5.bTrigCam6 THEN
+			stAngleData.stLaserData6.bImagingDone := FALSE;
+			iCamTrigStep := 7;
+		END_IF
+		IF Cam6Trig.Q THEN
+			fbSts6Cam.TrigImage();
+		END_IF
+	7:Cam7Trig(CLK := ReceivedRecipeData.Station1To5.bTrigCam7);
+		IF NOT ReceivedRecipeData.Station1To5.bTrigCam7 THEN
+			stAngleData.stLaserData7.bImagingDone := FALSE;
+			iCamTrigStep := 8;
+		END_IF
+		IF Cam7Trig.Q OR bTrig THEN
+			fbSts7Cam.TrigImage();
+			bTrig := FALSE;
+		END_IF
+	8:Cam8Trig(CLK := ReceivedRecipeData.Station1To5.bTrigCam8);
+		IF NOT ReceivedRecipeData.Station1To5.bTrigCam8 THEN
+			stAngleData.stLaserData8.bImagingDone := FALSE;
+			iCamTrigStep := 9;
+		END_IF
+		IF Cam8Trig.Q THEN
+			fbSts8Cam.TrigImage();
+		END_IF
+	9:Cam9Trig(CLK := ReceivedRecipeData.Station1To5.bTrigCam9);
+		IF NOT ReceivedRecipeData.Station1To5.bTrigCam9 THEN
+			stAngleData.stLaserData9.bImagingDone := FALSE;
+			iCamTrigStep := 10;
+		END_IF
+		IF Cam9Trig.Q THEN
+			fbSts9Cam.TrigImage();
+		END_IF
+	10:Cam10Trig(CLK := ReceivedRecipeData.Station1To5.bTrigCam10);
+		IF NOT ReceivedRecipeData.Station1To5.bTrigCam10 THEN
+			stAngleData.stLaserData10.bImagingDone := FALSE;
+			iCamTrigStep := 11;
+		END_IF
+		IF Cam10Trig.Q THEN
+			fbSts10Cam.TrigImage();
+		END_IF
+	11:	iCamTrigStep := 0;
+	12: IF bHolt THEN
+		iCamTrigStep := 0;
+	END_IF
+
+
+
+
+END_CASE
+
+
+]]></ST>
+    </Implementation>
+    <Method Name="LaserOffsetCalc" Id="{bc1be7ed-d353-42e9-abf0-1a772aa45639}">
+      <Declaration><![CDATA[METHOD LaserOffsetCalc
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[rLaserMirrorOffset1 := (-((2.1 -ReceivedRecipeData.Station1To5.rMirrorDimensions[3]/2)*SIN(0.3490658))/COS(0.17453));
+rLaserMirrorOffset2 := (-((2.1 -ReceivedRecipeData.Station1To5.rMirrorDimensions[3]/2)*SIN(0.3490658))/COS(0.17453));
+rLaserMirrorOffset3 := (-((2.1 -ReceivedRecipeData.Station1To5.rMirrorDimensions[3]/2)*SIN(0.3490658))/COS(0.17453));
+rLaserMirrorOffset4 := (-((2.1 -ReceivedRecipeData.Station1To5.rMirrorDimensions[3]/2)*SIN(0.3490658))/COS(0.17453));
+rLaserMirrorOffset5 := (-((2.1 -ReceivedRecipeData.Station1To5.rMirrorDimensions[3]/2)*SIN(0.3490658))/COS(0.17453));
+rLaserMirrorOffset6 := (-((2.1 -ReceivedRecipeData.Station5To10.rMirrorDimensions[3]/2)*SIN(0.3490658))/COS(0.17453));
+rLaserMirrorOffset7 := (-((2.1 -ReceivedRecipeData.Station5To10.rMirrorDimensions[3]/2)*SIN(0.3490658))/COS(0.17453));
+rLaserMirrorOffset8 := (-((2.1 -ReceivedRecipeData.Station5To10.rMirrorDimensions[3]/2)*SIN(0.3490658))/COS(0.17453));
+rLaserMirrorOffset9 := (-((2.1 -ReceivedRecipeData.Station5To10.rMirrorDimensions[3]/2)*SIN(0.3490658))/COS(0.17453));
+rLaserMirrorOffset10 := (-((2.1 -ReceivedRecipeData.Station5To10.rMirrorDimensions[3]/2)*SIN(0.3490658))/COS(0.17453));
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>
