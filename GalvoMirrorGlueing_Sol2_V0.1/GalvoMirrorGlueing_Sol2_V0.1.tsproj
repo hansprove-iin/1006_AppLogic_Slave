@@ -4058,7 +4058,7 @@
 		</System>
 		<Plc>
 			<Project GUID="{6546386B-C3DC-473A-8566-18A18F564874}" Name="Sol2_Plc" PrjFilePath="Sol2_Plc\Sol2_Plc.plcproj" TmcFilePath="Sol2_Plc\Sol2_Plc.tmc" ReloadTmc="true" AmsPort="852" FileArchiveSettings="#x000e" SymbolicMapping="true">
-				<Instance Id="#x08502040" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{30E592D0-2EEB-7FCB-5933-3622CBA1644C}" TmcPath="Sol2_Plc\Sol2_Plc.tmc">
+				<Instance Id="#x08502040" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{DEAC3FBC-84E3-A232-853F-3D4EC90BE12B}" TmcPath="Sol2_Plc\Sol2_Plc.tmc">
 					<Name>Sol2_Plc Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 					<Contexts>
